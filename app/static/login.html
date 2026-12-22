@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Sign in · Parrot</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      display: grid;
+      place-items: center;
+      margin: 0;
+      min-height: 100dvh;
+      background: #0b0e12;
+      color: #edf1f6;
+      font: 14px system-ui;
+    }
+    form {
+      background: #13171e;
+      border: 1px solid #242932;
+      padding: 36px;
+      border-radius: 14px;
+      width: min(90vw, 360px);
+    }
+    h1 {
+      margin: 0;
+    }
+    p {
+      color: #97a1b3;
+    }
+    input,
+    button {
+      padding: 12px;
+      border-radius: 6px;
+      width: 100%;
+      font: inherit;
+    }
+    input {
+      background: #090d12;
+      color: white;
+      border: 1px solid #38414d;
+      margin: 10px 0 18px;
+    }
+    button {
+      background: #6ce3c0;
+      border: none;
+      color: #05291f;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    output {
+      display: block;
+      margin-top: 12px;
+      color: #f99489;
+    }
+  </style>
+  <form>
+    <h1>Parrot</h1>
+    <p>BTC perpetual · Paper trading</p>
+    <label
+      >Dashboard password<input
+        type="password"
+        autocomplete="current-password"
+        required
+        autofocus /></label
+    ><button>Sign in</button><output></output>
+  </form>
+  <script>
+    document.querySelector("form").onsubmit = async (e) => {
+      e.preventDefault();
+      const r = await fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          password: document.querySelector("input").value,
+        }),
+      });
+      if (r.ok) location.href = "/";
+      else
+        document.querySelector("output").textContent = (await r.json()).detail;
+    };
+  </script>
+</html>

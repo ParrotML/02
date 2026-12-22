@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    env_file: ${ENV_FILE:-.env}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - paper-data:/app/data
+    restart: unless-stopped
+    stop_grace_period: 30s
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+volumes:
+  paper-data:

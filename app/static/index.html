@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Parrot · BTC perpetual</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script defer src="/static/vendor/chart-4.2.3.js"></script>
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap flex">
+        <a class="brand flex" href="#overview"
+          ><svg width="33" height="35" viewBox="0 0 40 40" fill="currentColor">
+            <path
+              d="M4 31V16C4 5 13 2 21 2h3l-5 5h7c6 0 10 4 10 11l-8-2-8 10v-9L9 31l-5 6z"
+            />
+            <path d="M12 35l6-9v6l-6 6z" />
+            <circle cx="23" cy="11" r="2" fill="#0a1014" /></svg
+          >Parrot</a
+        >
+        <nav>
+          <a href="#overview">Overview</a><a href="#paper">Paper trading</a
+          ><a href="#feeds">Data feeds</a>
+        </nav>
+        <div class="right flex">
+          <span id="clock"></span
+          ><button id="settings" class="flex">
+            <i data-icon="settings"></i>Settings
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="alert" role="alert" hidden></div>
+      <section id="overview">
+        <div id="instrument" class="flex">
+          <div class="flex pair">
+            <b class="bitcoin">₿</b>
+            <div>
+              <h1>BTC-PERP</h1>
+              <span>Hyperliquid · USDC collateral</span>
+            </div>
+          </div>
+          <div class="metrics" id="market"></div>
+        </div>
+        <div class="topgrid">
+          <article class="chartBox">
+            <div class="chartHead flex">
+              <h2>Price chart</h2>
+              <b class="interval">15m</b
+              ><button id="vw" class="quiet">VWAP</button>
+              <div class="right flex">
+                <div class="range">
+                  <button>12H</button><button class="active">1D</button
+                  ><button>3D</button><button>7D</button>
+                </div>
+                <button
+                  id="expand"
+                  class="icon"
+                  title="Expand chart"
+                  aria-label="Expand chart"
+                >
+                  <i data-icon="expand"></i>
+                </button>
+              </div>
+            </div>
+            <div id="plot">
+              <div id="chart"></div>
+              <div class="empty" id="empty">
+                <i data-icon="chart"></i><b>Waiting for market data</b
+                ><span>BTC candles will appear when Hyperliquid connects.</span>
+              </div>
+            </div>
+            <div class="foot flex">
+              <span id="bar"></span><span class="right">15m · UTC</span>
+            </div>
+          </article>
+          <article class="health">
+            <div class="flex">
+              <h2>Exchange feeds</h2>
+              <span id="count" class="right"></span>
+            </div>
+            <div id="venues"></div>
+            <a class="flex" href="#feeds"
+              >View diagnostics <i data-icon="arrow"></i
+            ></a>
+          </article>
+        </div>
+        <div class="heading flex">
+          <h2>Market intelligence</h2>
+          <span class="right" id="warm"></span>
+        </div>
+        <div class="cards" id="cards"></div>
+      </section>
+      <section id="paper" hidden>
+        <div class="heading flex">
+          <h1>Paper trading</h1>
+          <button data-action="pause" class="right">Pause entries</button>
+        </div>
+        <div class="notice flex">
+          <i data-icon="wallet"></i>Simulation only · Virtual isolated BTC lots
+          · No real orders
+        </div>
+        <article>
+          <div class="flex">
+            <h2>Wallet</h2>
+            <span class="right" id="auto"></span>
+          </div>
+          <div class="metrics" id="account"></div>
+        </article>
+        <div class="heading flex">
+          <h2>Open lots</h2>
+          <button class="right" data-action="close_all">Close all</button>
+        </div>
+        <div id="lots"></div>
+        <div class="heading flex">
+          <h2>Trade history</h2>
+          <button id="back" class="right">Previous</button
+          ><button id="more">Next</button>
+        </div>
+        <article id="history"></article>
+        <div class="heading"><h2>Activity</h2></div>
+        <article id="log"></article>
+        <div class="heading"><h2>Export research data</h2></div>
+        <article class="flex exports">
+          <label>From UTC <input type="date" id="from" /></label
+          ><label>Through UTC <input type="date" id="to" /></label
+          ><button data-export="features">Features CSV</button
+          ><button data-export="trades">Trades CSV</button
+          ><button data-export="equity">Equity CSV</button>
+        </article>
+      </section>
+      <section id="feeds" hidden>
+        <div class="heading flex">
+          <h1>Feed diagnostics</h1>
+          <span id="update" class="right"></span>
+        </div>
+        <article><div id="feedMetrics" class="metrics"></div></article>
+        <div class="heading"><h2>Channel freshness</h2></div>
+        <article id="channels"></article>
+      </section>
+      <footer class="flex">
+        <span id="transport">Connecting…</span
+        ><span class="right"
+          >Charts by
+          <a href="https://www.tradingview.com/" target="_blank" rel="noopener"
+            >TradingView</a
+          >
+          · UTC</span
+        ><button id="logout" class="quiet">Sign out</button>
+      </footer>
+    </main>
+    <dialog>
+      <div class="flex drawerHead">
+        <h2 id="title"></h2>
+        <button class="right icon" aria-label="Close" id="dismiss">✕</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>
